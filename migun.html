@@ -3,19 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>קודי מיגון רכב לפי חברות ביטוח</title>
-<meta name="claude:search" content="טבלת עזר לסוכני ביטוח: קודי מיגון רכב ותיאור דרישת המיגון בכל חברת ביטוח בישראל. כרטיס לכל חברה עם הקודים ממוינים, שורת חיפוש לפי מילה או קוד, וקישורי קפיצה בין החברות. Vehicle anti-theft protection code reference table by insurer.">
+<title>קודי מיגון וכיסויים זמניים לפי חברות ביטוח</title>
+<meta name="claude:search" content="טבלת עזר לסוכני ביטוח בשתי לשוניות: קודי מיגון רכב ותיאור דרישת המיגון בכל חברת ביטוח בישראל, וכיסויים זמניים (נהג מזדמן / נהג צעיר) עם ימים, עלות, מגבלות ודרכי ביצוע בכל חברה. כרטיס לכל חברה, שורת חיפוש וקישורי קפיצה. Vehicle anti-theft protection codes and temporary driver coverage reference by insurer.">
 <style>
   :root{
     --bg:#f4f6fa; --card:#ffffff; --ink:#1c2333; --muted:#6b7280;
     --line:#e5e8ef; --accent:#1f4e8c; --accent-soft:#e8f0fb; --code-bg:#f0f3f9;
+    --teal:#0f766e; --teal-soft:#e6f4f2;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;font-size:15px;line-height:1.5}
-  header{background:linear-gradient(135deg,#17395f,#1f4e8c);color:#fff;padding:28px 24px 22px}
+  header{background:linear-gradient(135deg,#17395f,#1f4e8c);color:#fff;padding:24px 24px 0}
   header .wrap{max-width:1100px;margin:0 auto}
   h1{margin:0 0 4px;font-size:26px;font-weight:700;letter-spacing:.2px}
-  header p{margin:0;opacity:.85;font-size:14px}
+  header p{margin:0 0 16px;opacity:.85;font-size:14px}
+  .tabs{display:flex;gap:6px}
+  .tab{appearance:none;border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:15px;font-weight:600;padding:11px 20px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+  .tab:hover{background:rgba(255,255,255,.22);opacity:1}
+  .tab.active{background:var(--bg);color:var(--accent);opacity:1}
   .toolbar{position:sticky;top:0;z-index:5;background:rgba(244,246,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   .toolbar .wrap{max-width:1100px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .search{flex:1 1 260px;position:relative}
@@ -23,11 +28,13 @@
   .search input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
   .search svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;fill:var(--muted)}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--accent);text-decoration:none;white-space:nowrap}
+  .chip{padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--accent);text-decoration:none;white-space:nowrap;cursor:pointer}
   .chip:hover{background:var(--accent-soft)}
   .btn{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
   .btn:hover{background:var(--accent-soft)}
   main{max-width:1100px;margin:0 auto;padding:22px 24px 60px}
+  .panel{display:none}
+  .panel.active{display:block}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(500px,1fr));gap:18px}
   @media(max-width:560px){.grid{grid-template-columns:1fr}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(20,30,60,.04);scroll-margin-top:90px;break-inside:avoid}
@@ -47,9 +54,32 @@
   .empty{display:none;text-align:center;color:var(--muted);padding:50px 0}
   .empty.show{display:block}
   footer{max-width:1100px;margin:0 auto;padding:0 24px 30px;font-size:12.5px;color:var(--muted)}
+
+  /* --- כיסויים זמניים --- */
+  .z .card h2{background:linear-gradient(180deg,#f7fcfb,#edf7f5)}
+  .z .card h2 .count{color:var(--teal);background:var(--teal-soft)}
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+  .fact{background:#fff;padding:9px 18px}
+  .fact b{display:block;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.2px}
+  .fact span{font-size:14px}
+  .ptitle{padding:12px 18px 2px;font-size:13px;font-weight:700;color:var(--teal)}
+  table.prices th{padding:7px 18px;font-size:12px;font-weight:600;color:var(--muted);text-align:right;border-bottom:1px solid var(--line);background:#fafbfd}
+  table.prices td{padding:7px 18px;font-size:14px}
+  table.prices td.p{font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.prices td.na{color:var(--muted);font-weight:400}
+  .notes{margin:0;padding:10px 32px 4px 18px;font-size:13.5px;color:#374151}
+  .notes li{margin:3px 0}
+  .warn{margin:10px 18px 0;padding:8px 12px;border-radius:8px;background:#fff8e1;border:1px solid #f5e3a1;font-size:13px;color:#7a5a00}
+  .links{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--line);margin-top:10px;align-items:center}
+  .links a.go{padding:7px 14px;border-radius:9px;background:var(--teal);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600}
+  .links a.go:hover{background:#0b5f58}
+  .links .ch{font-size:13px;color:#374151;background:var(--code-bg);padding:6px 10px;border-radius:8px}
+  .links .ch b{color:var(--ink)}
+  .src{padding:10px 18px 0;font-size:12px;color:var(--muted)}
+
   @media print{
     header{background:#1f4e8c!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:16px 20px}
-    .toolbar,.btn{display:none}
+    .toolbar,.btn,.tabs{display:none}
     body{background:#fff;font-size:12px}
     main{padding:12px 0}
     .grid{display:block}
@@ -62,8 +92,12 @@
 <body>
 <header>
   <div class="wrap">
-    <h1>קודי מיגון רכב לפי חברות ביטוח</h1>
-    <p>טבלת עזר: קוד המיגון ותיאור דרישת המיגון בכל חברה · 12 חברות</p>
+    <h1 id="title">קודי מיגון רכב לפי חברות ביטוח</h1>
+    <p id="subtitle">טבלת עזר: קוד המיגון ותיאור דרישת המיגון בכל חברה · 12 חברות</p>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="migun" role="tab">קודי מיגון</button>
+      <button class="tab" data-tab="zmani" role="tab">כיסויים זמניים</button>
+    </div>
   </div>
 </header>
 
@@ -79,15 +113,22 @@
 </div>
 
 <main>
-  <div class="grid" id="grid"></div>
+  <section class="panel active" id="panel-migun">
+    <div class="grid" id="grid"></div>
+  </section>
+  <section class="panel z" id="panel-zmani">
+    <div class="grid" id="zgrid"></div>
+  </section>
   <div class="empty" id="empty">לא נמצאו תוצאות</div>
 </main>
 
 <footer>
-  הערות: תיאורים המסתיימים ב-"…" הגיעו קטועים במקור. הראל ושירביט משתמשות באותה טבלת קודים.
+  <div id="foot-migun">הערות: תיאורים המסתיימים ב-"…" הגיעו קטועים במקור. הראל ושירביט משתמשות באותה טבלת קודים.</div>
+  <div id="foot-zmani" style="display:none">הערות: המחירים בש"ח לפי טבלת "שינוי נהגים מזדמנים בחברות השונות" (2026). תעריפי שומרה לפי חתם הרכב, נכון ל-10.12.2026. התעריפים עשויים להשתנות, הקובע הוא הפרמיה במערכת החברה.</div>
 </footer>
 
 <script>
+/* ===== לשונית 1: קודי מיגון (ללא שינוי) ===== */
 const DATA = [
   { name: "איילון", rows: [
     [276, "מיגון מקורי + עלוקה"],
@@ -203,15 +244,81 @@ const DATA = [
   ]}
 ];
 
+/* ===== לשונית 2: כיסויים זמניים ===== */
+const ZMANI = [
+  { name: "איילון", days: "1, 2 או 4 ימים", times: "ללא הגבלה", cover: "מקיף", value: "עד 150,000 ₪ · 150,001–300,000 ₪",
+    prices: [{ cols: ["ימים", "מחיר"], rows: [["יום אחד", "35 ₪"], ["יומיים", "60 ₪"], ["4 ימים", "100 ₪"]] }],
+    link: "https://www.ayalon-ins.co.il/insurance/car-insurance/kisuy_zmani/" },
+
+  { name: "אנקור", days: "3 ימים", times: "ללא הגבלה", cover: "מקיף + צד ג'", value: "—",
+    prices: [{ cols: ["כיסוי", "מחיר"], rows: [["נהג נקוב", "90 ₪"]] }] },
+
+  { name: "ביטוח חקלאי", days: "1–7 ימים", times: "25 בשנה", cover: "מקיף וצד ג'", value: "לא מבטחים רכבי יוקרה",
+    prices: [{ cols: ["ימים", "מחיר"], rows: [["יום אחד", "50 ₪"], ["יומיים", "70 ₪"], ["3 ימים", "100 ₪"], ["4 ימים", "120 ₪"], ["5 ימים", "150 ₪"], ["6 ימים", "180 ₪"], ["7 ימים", "210 ₪"]] }],
+    link: "https://www.bth.co.il/", channels: [["טלפון", "*8088"]] },
+
+  { name: "הכשרה", days: "1–7 ימים", times: "60 בשנה", cover: "מקיף וצד ג' · רכב פרטי ומסחרי", value: "עד 600,000 ₪",
+    prices: [{ cols: ["תעריף", "מחיר"], rows: [["ליום", "33 ₪"], ["מקסימום (7 ימים)", "231 ₪"]] }],
+    link: "https://www.hcsra.co.il/Pages/nahagmizdamen.aspx", channels: [["טלפון", "*9998 (רכישה טלפונית)"]] },
+
+  { name: "הפניקס", days: "1–4 ימים", times: "ללא הגבלה", cover: "מקיף וצד ג'", value: "עד 400,000 ₪",
+    prices: [{ cols: ["ימים", "נהג חדש (כל גיל)", "לא חדש עד גיל 21", "לא חדש מעל גיל 21"],
+      rows: [["יום אחד", "45 ₪", "45 ₪", "40 ₪"], ["יומיים", "85 ₪", "85 ₪", "60 ₪"], ["3 ימים", "120 ₪", "120 ₪", "75 ₪"], ["4 ימים", "145 ₪", "145 ₪", "85 ₪"]] }],
+    notes: ["רק בפוליסות המשולמות בכרטיס אשראי. אם אין, מעבירים לאשראי ואז ניתן לבצע.", "לא ניתן לביצוע ברכבים מסחריים או רכבי חברה (למעט קרבה ראשונה).", "ניתן לבצע גם באפליקציה של הפניקס."],
+    link: "https://www.fnx.co.il/car-insurance/comprehensive/nahag_zmani/" },
+
+  { name: "הראל / שירביט", days: "1–4 ימים", times: "ללא הגבלה", cover: "מקיף וצד ג'", value: "עד 300,000 ₪",
+    prices: [{ cols: ["ימים", "מחיר"], rows: [["יום אחד", "45 ₪"], ["יומיים", "78 ₪"], ["3 ימים", "88 ₪"], ["4 ימים", "98 ₪"]] }],
+    link: "https://www.harel-group.co.il/Insurance/car/requests/Pages/driver-addition-four-days.aspx" },
+
+  { name: "הראל סוויץ'", days: "1–3 ימים", times: "ללא הגבלה", cover: "מקיף", value: "עד 300,000 ₪",
+    prices: [{ cols: ["ימים", "מחיר"], rows: [["יום אחד", "45 ₪"], ["יומיים", "78 ₪"], ["3 ימים", "98 ₪"]] }],
+    channels: [["וואטסאפ", "052-7544589 · לכתוב \"נהג צעיר\""], ["SMS (טלפון כשר)", "055-7002220"]] },
+
+  { name: "כלל", days: "מינימום 3 ימים, מקסימום שבוע", times: "ללא הגבלה · פוליסות מ-1.12.2025: עד 35 בשנה", cover: "מקיף", value: "עד 300,000 ₪",
+    prices: [{ cols: ["פוליסה", "מחיר ליום"], rows: [["פוליסות רגילות", "29 ₪"], ["פוליסות מ-1.12.2025", "37 ₪"]] }],
+    link: "https://www.clalbit.co.il/carinsurance/temporarydriverinsuranceonline/#/" },
+
+  { name: "מגדל", days: "1, 2, 4 או 7 ימים", times: "20 בשנה", cover: "מקיף", value: "עד 300,000 ₪ · ללא דגמי ספורט, קופה ויבוא אישי",
+    prices: [{ cols: ["ימים", "מחיר"], rows: [["יום אחד", "35 ₪"], ["יומיים", "65 ₪"], ["4 ימים", "120 ₪"], ["7 ימים", "245 ₪"]] }],
+    link: "https://www.migdal.co.il/car-insurance/support/driver_click" },
+
+  { name: "מנורה", days: "1–7 ימים", times: "14 בשנה", cover: "מקיף וצד ג'", value: "עד 550,000 ₪",
+    prices: [
+      { title: "רכב בשווי עד 250,000 ₪ (כולל) ופוליסות צד ג' בענפים 33+03", cols: ["ימים", "מחיר"], rows: [["עד יום", "40 ₪"], ["עד יומיים", "60 ₪"], ["עד 3 ימים", "76 ₪"], ["עד 4 ימים", "90 ₪"], ["עד 5 ימים", "136 ₪"], ["עד 6 ימים", "151 ₪"], ["עד 7 ימים", "165 ₪"]] },
+      { title: "רכב בשווי 250,001–600,000 ₪ (כולל)", cols: ["ימים", "מחיר"], rows: [["עד יום", "66 ₪"], ["עד יומיים", "99 ₪"], ["עד 3 ימים", "125 ₪"], ["עד 4 ימים", "149 ₪"], ["עד 5 ימים", "225 ₪"], ["עד 6 ימים", "251 ₪"], ["עד 7 ימים", "275 ₪"]] }
+    ],
+    link: "https://www.menoramivt.co.il/general/cars-insurance/casual-driver" },
+
+  { name: "שומרה", days: "1–7 ימים", times: "ללא הגבלה", cover: "מקיף וצד ג' · רכב פרטי ומסחרי", value: "אין הגבלה",
+    prices: [
+      { title: "רכב פרטי, מקיף", cols: ["ימים", "רכב עד 200,000 ₪ (כולל)", "רכב מעל 200,000 ₪"],
+        rows: [["יום 1", "39 ₪", "72 ₪"], ["יום 2", "72 ₪", "120 ₪"], ["יום 3", "95 ₪", "158 ₪"], ["יום 4", "120 ₪", "206 ₪"], ["יום 5", "159 ₪", "254 ₪"], ["יום 6", "189 ₪", "302 ₪"], ["יום 7", "219 ₪", "350 ₪"]] },
+      { title: "רכב מסחרי, מקיף", cols: ["ימים", "רכב עד 200,000 ₪ (כולל)", "רכב מעל 200,000 ₪"],
+        rows: [["יום 1", "72 ₪", "לא ניתן"], ["יום 2", "120 ₪", "לא ניתן"], ["יום 3", "158 ₪", "לא ניתן"], ["יום 4", "206 ₪", "לא ניתן"], ["יום 5", "254 ₪", "לא ניתן"], ["יום 6", "302 ₪", "לא ניתן"], ["יום 7", "350 ₪", "לא ניתן"]] },
+      { title: "רכב פרטי / מסחרי, כיסוי צד ג'", cols: ["ימים", "פרמיה"],
+        rows: [["יום 1", "40 ₪"], ["יום 2", "70 ₪"], ["יום 3", "90 ₪"], ["יום 4", "120 ₪"], ["יום 5", "150 ₪"], ["יום 6", "180 ₪"], ["יום 7", "210 ₪"]] }
+    ],
+    warn: "תעריפי הרחבת \"נהג מזדמן\" נכון ל-10.12.2026 לפי חתם הרכב. התעריפים עשויים להשתנות מעת לעת, הקובע הוא הפרמיה במערכת.",
+    link: "https://www.shomera.co.il/", channels: [["וואטסאפ", "דרך אתר שומרה"]] },
+
+  { name: "שומרה שיא", days: "3 ימים", times: "ללא הגבלה *", cover: "מקיף", value: "לא מבטחים רכבי יוקרה",
+    prices: [{ cols: ["נהג", "מחיר"], rows: [["נהג צעיר וחדש", "120 ₪"], ["נהג מעל 24 עם ותק שנה", "85 ₪"]] }],
+    link: "https://www.shomera.co.il/", channels: [["וואטסאפ", "דרך אתר שומרה"]] },
+
+  { name: "שלמה", days: "1–3 ימים (24 / 48 / 72 שעות)", times: "—", cover: "מקיף וצד ג'", value: "עד 350,000 ₪",
+    prices: [{ cols: ["ימים", "מחיר"], rows: [["יום אחד / 24 שעות", "35 ₪"], ["יומיים / 48 שעות", "65 ₪"], ["3 ימים / 72 שעות", "95 ₪"]] }],
+    link: "https://www.shlomo-bit.co.il/contents/view/149", channels: [["SMS", "052-9990456 · לכתוב \"נהג צעיר\""]] }
+];
+
+/* ===== רינדור ===== */
 const NONE_RE = /(אין צורך|לא נדרש|ללא דרישת)/;
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 const grid = document.getElementById("grid");
-const chips = document.getElementById("chips");
 DATA.forEach((co, i) => {
-  const id = "co" + i;
   const card = document.createElement("section");
-  card.className = "card"; card.id = id;
+  card.className = "card"; card.id = "co" + i; card.dataset.name = co.name;
   card.innerHTML =
     `<h2><span>${esc(co.name)}</span><span class="count">${co.rows.length} קודים</span></h2>` +
     (co.note ? `<div class="note">${esc(co.note)}</div>` : "") +
@@ -222,31 +329,93 @@ DATA.forEach((co, i) => {
     ).join("") +
     `</tbody></table>`;
   grid.appendChild(card);
-  const a = document.createElement("a");
-  a.className = "chip"; a.href = "#" + id; a.textContent = co.name;
-  chips.appendChild(a);
 });
 
+const zgrid = document.getElementById("zgrid");
+ZMANI.forEach((co, i) => {
+  const card = document.createElement("section");
+  card.className = "card"; card.id = "zc" + i; card.dataset.name = co.name;
+  const facts = [["משך", co.days], ["פעמים בשנה", co.times], ["סוג כיסוי", co.cover], ["שווי רכב", co.value]];
+  const tables = (co.prices || []).map(t =>
+    (t.title ? `<div class="ptitle">${esc(t.title)}</div>` : "") +
+    `<table class="prices"><thead><tr>${t.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
+    t.rows.map(r => `<tr>${r.map((v, j) => j === 0 ? `<td>${esc(v)}</td>` : `<td class="p${/לא ניתן/.test(v) ? " na" : ""}">${esc(v)}</td>`).join("")}</tr>`).join("") +
+    `</tbody></table>`).join("");
+  card.innerHTML =
+    `<h2><span>${esc(co.name)}</span><span class="count">${co.prices.length > 1 ? co.prices.length + " תעריפונים" : "נהג מזדמן"}</span></h2>` +
+    `<div class="facts">${facts.map(([k, v]) => `<div class="fact"><b>${k}</b><span>${esc(v)}</span></div>`).join("")}</div>` +
+    (co.warn ? `<div class="warn">${esc(co.warn)}</div>` : "") +
+    tables +
+    (co.notes ? `<ul class="notes">${co.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : "") +
+    ((co.link || co.channels) ? `<div class="links">` +
+      (co.link ? `<a class="go" href="${esc(co.link)}" target="_blank" rel="noopener">לביצוע באתר החברה ↗</a>` : "") +
+      (co.channels || []).map(([k, v]) => `<span class="ch"><b>${esc(k)}:</b> ${esc(v)}</span>`).join("") +
+      `</div>` : "");
+  zgrid.appendChild(card);
+});
+
+/* ===== לשוניות, צ'יפים וחיפוש ===== */
+const TABS = {
+  migun: { title: "קודי מיגון רכב לפי חברות ביטוח", sub: "טבלת עזר: קוד המיגון ותיאור דרישת המיגון בכל חברה · 12 חברות", ph: "חיפוש בתיאור או בקוד… (למשל: עלוקה, איתור פעילה, 77)", grid },
+  zmani: { title: "כיסויים זמניים לפי חברות ביטוח", sub: "נהג מזדמן / נהג צעיר: ימים, עלות, מגבלות ודרכי ביצוע בכל חברה · " + ZMANI.length + " חברות", ph: "חיפוש לפי חברה או מילה… (למשל: צד ג', וואטסאפ, מסחרי)", grid: zgrid }
+};
+let current = "migun";
 const q = document.getElementById("q");
 const empty = document.getElementById("empty");
-q.addEventListener("input", () => {
+const chips = document.getElementById("chips");
+
+function showTab(name, pushHash = true) {
+  if (!TABS[name]) name = "migun";
+  current = name;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+  document.getElementById("title").textContent = TABS[name].title;
+  document.getElementById("subtitle").textContent = TABS[name].sub;
+  document.getElementById("foot-migun").style.display = name === "migun" ? "" : "none";
+  document.getElementById("foot-zmani").style.display = name === "zmani" ? "" : "none";
+  q.placeholder = TABS[name].ph;
+  chips.innerHTML = "";
+  TABS[name].grid.querySelectorAll(".card").forEach(card => {
+    const a = document.createElement("a");
+    a.className = "chip"; a.textContent = card.dataset.name;
+    a.addEventListener("click", e => { e.preventDefault(); card.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    chips.appendChild(a);
+  });
+  if (pushHash && location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+  applySearch();
+}
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+addEventListener("hashchange", () => showTab(location.hash.slice(1), false));
+
+function applySearch() {
   const term = q.value.trim();
   let any = false;
-  const re = term ? new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi") : null;
-  document.querySelectorAll(".card").forEach(card => {
-    let shown = 0;
-    card.querySelectorAll("tr").forEach(tr => {
-      const desc = tr.dataset.desc, code = tr.dataset.code;
-      const hit = !term || desc.includes(term) || code === term;
-      tr.classList.toggle("hide", !hit);
-      tr.querySelector(".desc").innerHTML = (hit && re) ? esc(desc).replace(re, m => `<mark>${m}</mark>`) : esc(desc);
-      if (hit) shown++;
+  if (current === "migun") {
+    const re = term ? new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi") : null;
+    grid.querySelectorAll(".card").forEach(card => {
+      let shown = 0;
+      card.querySelectorAll("tr").forEach(tr => {
+        const desc = tr.dataset.desc, code = tr.dataset.code;
+        const hit = !term || desc.includes(term) || code === term;
+        tr.classList.toggle("hide", !hit);
+        tr.querySelector(".desc").innerHTML = (hit && re) ? esc(desc).replace(re, m => `<mark>${m}</mark>`) : esc(desc);
+        if (hit) shown++;
+      });
+      card.classList.toggle("hide", shown === 0);
+      if (shown) any = true;
     });
-    card.classList.toggle("hide", shown === 0);
-    if (shown) any = true;
-  });
+  } else {
+    zgrid.querySelectorAll(".card").forEach(card => {
+      const hit = !term || card.textContent.includes(term);
+      card.classList.toggle("hide", !hit);
+      if (hit) any = true;
+    });
+  }
   empty.classList.toggle("show", !any);
-});
+}
+q.addEventListener("input", applySearch);
+
+showTab(location.hash.slice(1) || "migun", false);
 </script>
 </body>
 </html>
